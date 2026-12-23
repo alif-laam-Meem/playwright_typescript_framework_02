@@ -10,7 +10,7 @@ UI tests run against [saucedemo.com](https://www.saucedemo.com) and API tests ag
 | --- | --- |
 | `tests/login.spec.ts` | A standard user can log in; a locked out user sees an error |
 | `tests/inventory.spec.ts` | Sorting by price, removing a product from the products page, logging out |
-| `tests/cart.spec.ts` | Removing one product on the cart page while the other stays |
+| `tests/cart.spec.ts` | Removing one product on the cart page while the others stay |
 | `tests/checkout.spec.ts` | Buying a product, from the products page to the confirmation |
 | `tests/api.spec.ts` | Getting and creating a post through the API |
 
@@ -32,7 +32,7 @@ npm test
 | `fixtures/` | Creates the page objects and hands them to the tests |
 | `pages/` | Page objects: the locators and actions for each page |
 | `scripts/` | The login step, which runs once before the UI tests |
-| `data/` | Test users |
+| `data/` | Test users and the product list |
 
 Settings, including the site addresses, are in `playwright.config.ts`.
 
@@ -116,3 +116,5 @@ When a test fails, a screenshot and a trace are saved in `test-results/`. The HT
 2. Write the test in `tests/`, importing `test` and `expect` from the fixture file.
 
 UI tests start logged in. To start logged out, see the `test.use(...)` line in `tests/login.spec.ts`.
+
+To test the cart with more products, add their names to `data/productList.json`. The names must match the shop exactly, and the test doesn't need to change.
