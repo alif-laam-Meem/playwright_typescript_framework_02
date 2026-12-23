@@ -1,8 +1,22 @@
 # Concise Playwright + TypeScript framework
 
-A small Playwright framework. UI tests run against [saucedemo.com](https://www.saucedemo.com) and API tests against [jsonplaceholder](https://jsonplaceholder.typicode.com), both public demo sites.
+An end-to-end test framework built with Playwright and TypeScript. It uses the Page Object Model, custom fixtures and a login that runs once and is shared by the UI tests.
+
+UI tests run against [saucedemo.com](https://www.saucedemo.com) and API tests against [jsonplaceholder](https://jsonplaceholder.typicode.com), both public demo sites.
+
+## What is tested
+
+| File | Tests |
+| --- | --- |
+| `tests/login.spec.ts` | A standard user can log in; a locked out user sees an error |
+| `tests/inventory.spec.ts` | Sorting by price, removing a product from the products page, logging out |
+| `tests/cart.spec.ts` | Removing one product on the cart page while the other stays |
+| `tests/checkout.spec.ts` | Buying a product, from the products page to the confirmation |
+| `tests/api.spec.ts` | Getting and creating a post through the API |
 
 ## Setup
+
+You need [Node.js](https://nodejs.org) installed.
 
 ```sh
 npm ci
@@ -21,6 +35,48 @@ npm test
 | `data/` | Test users |
 
 Settings, including the site addresses, are in `playwright.config.ts`.
+
+How the layers work together:
+
+- A test asks for a page object by name, for example `{ inventoryPage }`, and the fixture creates it.
+- Page objects hold the locators and the actions. The checks (`expect`) stay in the tests.
+
+## Projects
+
+| Project | What it runs | Notes |
+| --- | --- | --- |
+| `setup` | `scripts/auth.setup.ts` | Logs in and saves the session |
+| `api` | `tests/api.spec.ts` | Doesn't open a browser or need the login |
+| `ui` | All the other files in `tests/` | Runs in Chromium, after `setup` |
+
+## Login and storage state
+
+The UI tests don't log in one by one. The `setup` project logs in once, and every UI test reuses that login.
+
+**1. The setup runs first, as a dependency.** In `playwright.config.ts`, the `ui` project depends on `setup`, so Playwright always runs the login before the UI tests:
+
+```ts
+dependencies: ['setup'],
+```
+
+**2. The setup captures the storage state.** After logging in, `scripts/auth.setup.ts` waits for the products page, then saves the browser's cookies and local storage to a file:
+
+```ts
+await page.context().storageState({ path: 'playwright/.auth/user.json' });
+```
+
+**3. The UI tests load it.** The `ui` project uses the same file, so each test gets its own clean browser session that is already logged in:
+
+```ts
+storageState: 'playwright/.auth/user.json',
+```
+
+Good to know:
+
+- The file is written again on every run that includes `setup`. It is in `.gitignore` because it holds login data, so don't commit it.
+- The path is written in both `playwright.config.ts` and `scripts/auth.setup.ts`. Change both together.
+- `tests/login.spec.ts` uses an empty storage state, because its tests must start logged out.
+- To skip the login while debugging, add `--no-deps`. This uses the last saved session. If a test lands on the login page, the session is too old: run `npx playwright test --project=setup` to save a new one.
 
 ## What runs when
 
@@ -42,6 +98,17 @@ If the login fails, the UI tests are skipped.
 | `npm run test:headed` | Runs the UI tests in a visible browser |
 | `npm run report` | Opens the last HTML report |
 | `npm run typecheck` | Checks the TypeScript code |
+
+### Running and debugging one test
+
+| Command | What it does |
+| --- | --- |
+| `npx playwright test cart.spec.ts --project=ui` | Runs one file |
+| `npx playwright test -g "remove a product" --project=ui` | Runs the tests with this text in the title |
+| `npx playwright test cart.spec.ts --project=ui --debug` | Opens the Playwright Inspector to go step by step |
+| `npx playwright test --workers=1` | Runs the tests one at a time |
+
+When a test fails, a screenshot and a trace are saved in `test-results/`. The HTML report shows both.
 
 ## Adding a test
 
