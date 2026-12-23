@@ -1,6 +1,6 @@
 # Playwright framework 02 (concise)
 
-A smaller version of the layered framework in `../playwright_typescript_framework_01` (named `playwright_proj_03` until the user renames it). See `README.md` for the layers, commands and run order. This folder is not in git, so deleted or overwritten work can't be recovered.
+A smaller version of the layered framework in `../playwright_typescript_framework_01`. See `README.md` for the layers, commands and run order. This folder is not in git, so deleted or overwritten work can't be recovered.
 
 ## Working with the user
 
