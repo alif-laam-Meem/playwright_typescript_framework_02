@@ -2,3 +2,4 @@ node_modules/
 test-results/
 reports/
 playwright/.auth/
+CLAUDE.md
