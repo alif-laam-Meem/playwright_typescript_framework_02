@@ -1,6 +1,6 @@
 # Concise Playwright + TypeScript framework
 
-An end-to-end test framework built with Playwright and TypeScript. It uses the Page Object Model, custom fixtures and a login that runs once and is shared by the UI tests.
+An end-to-end test framework built with Playwright and TypeScript. It uses the Page Object Model, custom fixtures, data-driven tests, and a login that runs once, is saved as a storage state and is shared by the UI tests. Tests run in parallel, each in its own clean browser session, and a failed test saves a screenshot and a trace.
 
 UI tests run against [saucedemo.com](https://www.saucedemo.com) and API tests against [jsonplaceholder](https://jsonplaceholder.typicode.com), both public demo sites.
 
@@ -11,6 +11,7 @@ UI tests run against [saucedemo.com](https://www.saucedemo.com) and API tests ag
 | `tests/login.spec.ts` | A standard user can log in; a locked out user sees an error |
 | `tests/inventory.spec.ts` | Sorting by price, removing a product from the products page, logging out |
 | `tests/cart.spec.ts` | Removing one product on the cart page while the others stay |
+| `tests/cart-data.spec.ts` | Adding each product from the product list, one test per product; removing the only product so the cart is empty |
 | `tests/checkout.spec.ts` | Buying a product, from the products page to the confirmation |
 | `tests/api.spec.ts` | Getting and creating a post through the API |
 
@@ -117,4 +118,4 @@ When a test fails, a screenshot and a trace are saved in `test-results/`. The HT
 
 UI tests start logged in. To start logged out, see the `test.use(...)` line in `tests/login.spec.ts`.
 
-To test the cart with more products, add their names to `data/productList.json`. The names must match the shop exactly, and the test doesn't need to change.
+To test the cart with more products, add their names to `data/productList.json`. The names must match the shop exactly, and the tests don't need to change.
