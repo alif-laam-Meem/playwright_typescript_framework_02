@@ -12,7 +12,7 @@ UI tests run against [saucedemo.com](https://www.saucedemo.com) and API tests ag
 | `tests/inventory.spec.ts` | Sorting by price, removing a product from the products page, logging out |
 | `tests/cart.spec.ts` | Removing one product on the cart page while the others stay |
 | `tests/cart-data.spec.ts` | Adding each product from the product list, one test per product; removing the only product so the cart is empty |
-| `tests/checkout.spec.ts` | Buying a product, from the cart to the confirmation; an error when the first name is empty |
+| `tests/checkout.spec.ts` | Buying a product, from the cart to the confirmation; an error for each empty field (first name, last name, postal code), one test per field |
 | `tests/api.spec.ts` | Getting and creating a post through the API |
 
 ## Setup
@@ -33,7 +33,7 @@ npm test
 | `fixtures/` | Creates the page objects and hands them to the tests |
 | `pages/` | Page objects: the locators and actions for each page |
 | `scripts/` | The login step, which runs once before the UI tests |
-| `data/` | Test users, the product list and the checkout customers |
+| `data/` | Test users, the product list, the checkout customer and the checkout errors |
 
 Settings, including the site addresses, are in `playwright.config.ts`.
 
@@ -119,3 +119,5 @@ When a test fails, a screenshot and a trace are saved in `test-results/`. The HT
 UI tests start logged in. To start logged out, see the `test.use(...)` line in `tests/login.spec.ts`.
 
 To test the cart with more products, add their names to `data/productList.json`. The names must match the shop exactly, and the tests don't need to change.
+
+To test another checkout error, add an item to `data/checkoutErrors.json` with the field, the customer and the expected message.
