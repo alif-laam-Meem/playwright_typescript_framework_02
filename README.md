@@ -12,7 +12,7 @@ UI tests run against [saucedemo.com](https://www.saucedemo.com) and API tests ag
 | `tests/inventory.spec.ts` | Sorting by price, removing a product from the products page, logging out |
 | `tests/cart.spec.ts` | Removing one product on the cart page while the others stay |
 | `tests/cart-data.spec.ts` | Adding each product from the product list, one test per product; removing the only product so the cart is empty |
-| `tests/checkout.spec.ts` | Buying a product, from the products page to the confirmation |
+| `tests/checkout.spec.ts` | Buying a product, from the cart to the confirmation; an error when the first name is empty |
 | `tests/api.spec.ts` | Getting and creating a post through the API |
 
 ## Setup
@@ -33,7 +33,7 @@ npm test
 | `fixtures/` | Creates the page objects and hands them to the tests |
 | `pages/` | Page objects: the locators and actions for each page |
 | `scripts/` | The login step, which runs once before the UI tests |
-| `data/` | Test users and the product list |
+| `data/` | Test users, the product list and the checkout customers |
 
 Settings, including the site addresses, are in `playwright.config.ts`.
 
