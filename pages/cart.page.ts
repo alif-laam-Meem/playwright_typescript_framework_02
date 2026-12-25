@@ -11,11 +11,13 @@ export class CartPage {
   readonly itemNames: Locator;
   readonly confirmation: Locator;
   readonly items: Locator;
+  readonly error: Locator;
 
   constructor(private readonly page: Page) {
     this.itemNames = page.getByTestId('inventory-item-name');
     this.confirmation = page.getByTestId('complete-header');
     this.items = page.getByTestId('inventory-item');
+    this.error = page.getByTestId('error');
   }
 
   async removeProduct(productName: string) {
