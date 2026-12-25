@@ -1,5 +1,6 @@
 import { expect, test } from '../fixtures/test.fixture';
 import customers from '../data/customers.json';
+import checkoutErrors from '../data/checkoutErrors.json'
 
 const product = 'Sauce Labs Backpack';
 
@@ -16,7 +17,9 @@ test('user can buy a product', async ({ cartPage }) => {
   await expect(cartPage.confirmation).toHaveText('Thank you for your order!');
 });
 
-test('checkout shows an error when the first name is empty', async ({ cartPage }) => {
-  await cartPage.fillCustomerInfo(customers.noFirstName);
-  await expect(cartPage.error).toHaveText('Error: First Name is required');
-});
+for (const checkoutError of checkoutErrors) {
+  test(`checkout shows an error when the ${checkoutError.field} is empty`, async ({ cartPage }) => {
+    await cartPage.fillCustomerInfo(checkoutError.customer);
+    await expect(cartPage.error).toHaveText(checkoutError.error);
+  });
+}

@@ -1,4 +1,3 @@
 {
- "valid": { "firstName": "Test", "lastName": "User", "postalCode": "12345"},
- "noFirstName": { "firstName": "", "lastName": "User", "postalCode": "12345"}
+ "valid": { "firstName": "Test", "lastName": "User", "postalCode": "12345"}
 }

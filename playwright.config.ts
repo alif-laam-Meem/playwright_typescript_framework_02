@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { on } from 'node:cluster';
 
 export default defineConfig({
   testDir: './tests',
