@@ -1,5 +1,4 @@
 import { defineConfig, devices } from '@playwright/test';
-import { on } from 'node:cluster';
 
 export default defineConfig({
   testDir: './tests',
@@ -13,7 +12,9 @@ export default defineConfig({
     baseURL: 'https://www.saucedemo.com',
     testIdAttribute: 'data-test', // attribute used by saucedemo.com
     trace: 'retain-on-failure',
+    //trace: 'on',
     screenshot: 'only-on-failure',
+    //launchOptions:{slowMo: 1000},
   },
   projects: [
     // Logs in once and saves the session for the ui project.
@@ -32,5 +33,15 @@ export default defineConfig({
       },
       dependencies: ['setup'],
     },
+    {
+      name: 'firefox',
+      testIgnore: 'api.spec.ts',
+      use: {
+        ...devices['Desktop Firefox'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
+    },
+
   ],
 });
