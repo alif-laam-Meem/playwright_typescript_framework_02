@@ -1,8 +1,9 @@
 import users from '../data/users.json';
+import loginErrors from '../data/loginErrors.json';
 import { expect, test } from '../fixtures/test.fixture';
 
 // These tests check the login itself, so they start logged out.
-test.use({ storageState: { cookies: [], origins: [] } });
+test.use({ storageState: { cookies: [], origins: [] }, screenshot: 'on' });
 
 test.beforeEach(async ({ loginPage }) => {
   await loginPage.goto();
@@ -14,7 +15,9 @@ test('standard user can log in', async ({ page, loginPage, inventoryPage }) => {
   await expect(inventoryPage.items).toHaveCount(6);
 });
 
-test('locked out user sees an error', async ({ loginPage }) => {
-  await loginPage.login(users.locked);
-  await expect(loginPage.error).toContainText('locked out');
-});
+for (const loginError of loginErrors) {
+  test(`login shows an error for: ${loginError.title}`, async ({ loginPage }) => {
+    await loginPage.login(loginError.user);
+    await expect(loginPage.error).toContainText(loginError.error);
+  });
+}

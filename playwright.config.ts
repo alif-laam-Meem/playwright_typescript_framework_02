@@ -14,7 +14,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     //trace: 'on',
     screenshot: 'only-on-failure',
-    //launchOptions:{slowMo: 1000},
+    launchOptions:{slowMo: 1000},
   },
   projects: [
     // Logs in once and saves the session for the ui project.
