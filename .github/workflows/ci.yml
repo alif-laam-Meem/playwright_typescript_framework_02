@@ -1,10 +1,10 @@
-name: CI
+name: Playwright tests
 on:
     push:
     pull_request:
 
 env:
-  ARTIFACT_NAME: myartifact
+  ARTIFACT_NAME: playwright-report
 
 jobs:
     build:
