@@ -30,7 +30,7 @@ npm test
 | Folder | What it holds |
 | --- | --- |
 | `tests/` | The tests: what to check |
-| `fixtures/` | Creates the page objects and hands them to the tests |
+| `fixtures/` | Creates the page objects, prepares a filled cart, and hands them to the tests |
 | `pages/` | Page objects: the locators and actions for each page |
 | `scripts/` | The login step, which runs once before the UI tests |
 | `data/` | The standard user, the product list, the checkout customer, and the login and checkout errors |
@@ -40,7 +40,9 @@ Settings, including the site addresses, are in `playwright.config.ts`.
 How the layers work together:
 
 - A test asks for a page object by name, for example `{ inventoryPage }`, and the fixture creates it.
-- Page objects hold the locators and the actions. The checks (`expect`) stay in the tests.
+- A test that needs a product in the cart asks for `{ filledCart }`. The fixture opens the products page, adds the Backpack and opens the cart, then hands over the cart page. The checkout tests use it.
+- Fixtures run only for the tests that ask for them.
+- Page objects hold the locators and the actions. The checks (`expect`) stay in the tests, except in `filledCart`, which checks that the cart is ready before the test starts.
 
 ## Projects
 
@@ -95,11 +97,24 @@ If the login fails, the UI tests are skipped.
 | Command | What it does |
 | --- | --- |
 | `npm test` | Runs everything |
+| `npm run test:smoke` | Runs the login and the smoke tests |
 | `npm run test:ui` | Runs the login and the UI tests in Chromium |
 | `npm run test:api` | Runs the API tests |
 | `npm run test:headed` | Runs the login and the UI tests in a visible Chromium browser |
 | `npm run report` | Opens the last HTML report |
 | `npm run typecheck` | Checks the TypeScript code |
+
+### Smoke tests
+
+The most important tests have the `@smoke` tag: logging in, buying a product and getting a post through the API. Run them for a quick check, and run `npm test` for the full check.
+
+| Command | What it does |
+| --- | --- |
+| `npm run test:smoke` | Runs only the smoke tests |
+| `npx playwright test --grep "@smoke" --list` | Lists the smoke tests without running them |
+| `npx playwright test --grep-invert "@smoke"` | Runs all the other tests |
+
+`setup` runs each time, even without the tag, because the UI tests depend on it.
 
 ### Running and debugging one test
 
@@ -132,6 +147,8 @@ On GitHub, a failed test is tried again up to 2 times, and a forgotten `test.onl
 2. Write the test in `tests/`, importing `test` and `expect` from the fixture file.
 
 UI tests start logged in. To start logged out, see the `test.use(...)` line in `tests/login.spec.ts`.
+
+To make a test part of the smoke tests, add the tag after the title: `test('title', { tag: '@smoke' }, async ...)`.
 
 To test the cart with more products, add their names to `data/productList.json`. The names must match the shop exactly, and the tests don't need to change.
 
