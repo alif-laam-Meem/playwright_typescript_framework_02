@@ -1,6 +1,6 @@
 import { expect, test } from '../fixtures/test.fixture';
 import customers from '../data/customers.json';
-import checkoutErrors from '../data/checkoutErrors.json'
+import checkoutErrors from '../data/checkoutErrors.json';
 
 //const product = 'Sauce Labs Backpack';
 
@@ -12,7 +12,7 @@ import checkoutErrors from '../data/checkoutErrors.json'
 //   await expect(cartPage.itemNames).toHaveText([product]);
 // });
 
-test('user can buy a product', async ({ filledCart }) => {
+test('user can buy a product', { tag: '@smoke' }, async ({ filledCart }) => {
   await filledCart.checkout(customers.valid);
   await expect(filledCart.confirmation).toHaveText('Thank you for your order!');
 });

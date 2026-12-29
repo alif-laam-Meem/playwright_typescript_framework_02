@@ -1,6 +1,6 @@
 import { expect, test } from '../fixtures/test.fixture';
 
-test('GET returns a post', async ({ request }) => {
+test('GET returns a post', { tag: '@smoke' }, async ({ request }) => {
   const response = await request.get('/posts/1');
   expect(response.status()).toBe(200);
   expect(await response.json()).toMatchObject({ id: 1, userId: 1 });
