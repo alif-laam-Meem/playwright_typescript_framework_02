@@ -10,7 +10,7 @@
     "error": "Error: Last Name is required"
   },
   {
-    "field": "postol code",
+    "field": "postal code",
     "customer": { "firstName": "Test", "lastName": "User", "postalCode": "" },
     "error": "Error: Postal Code is required"
   }
